@@ -8,7 +8,10 @@ class BaseConfigs:
         "db_port": None,
         "db_name": None,
         "db_username": None,
-        "db_password": None
+        "db_password": None,
+        "es_host": None,
+        "es_port": None,
+        "es_index": None
     }
 
     def __init__(self):
@@ -19,7 +22,11 @@ class BaseConfigs:
         self.database: str = self.configs['db_name'] if self.configs['db_name'] else os.getenv("DB_NAME", 'test')
         self.username: str = self.configs['db_username'] if self.configs['db_username'] else os.getenv("DB_USERNAME", None)
         self.password: str = self.configs['db_password'] if self.configs['db_password'] else os.getenv("DB_PASSWORD", None)
-    
+
+        self.es_host: str = self.configs['es_host'] if self.configs['es_host'] else os.getenv("ES_HOST", 'localhost')
+        self.es_port: int = int(self.configs['es_port']) if self.configs['es_port'] else os.getenv("ES_PORT", 9200)
+        self.es_index: str = self.configs['es_index'] if self.configs['es_index'] else os.getenv("ES_INDEX", 'test')
+
     def get_connection_string(self) -> str:
         return f"mysql://{self.username}:{self.password}@{self.host}:{self.port}/{self.database}"
 
@@ -31,6 +38,13 @@ class BaseConfigs:
             'database': self.database,
             'username': self.username,
             'password': self.password
+        }
+
+    def dict_elasticsearch_config(self) -> Dict[str, Any]:
+        return {
+            'host': self.es_host,
+            'port': self.es_port,
+            'index': self.es_index
         }
 
 class LocalConfigs(BaseConfigs):

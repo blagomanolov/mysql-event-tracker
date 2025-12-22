@@ -15,6 +15,8 @@ from lib.database.database import DatabaseConnection
 from lib.event_producer import EventProducer
 from lib.event_consumer import EventConsumer
 from lib.event import DbEvent
+from elasticsearch import Elasticsearch
+from datetime import datetime
 
 def load_env_file():
     env_path: Path = Path(__file__).parent / '.env'
@@ -24,6 +26,65 @@ def load_env_file():
 
 def event_processor(event: DbEvent):
     logger.info(f"Event received: ID={event.id}, Type={event.event_type}")
+    
+    try:
+        es_host = os.getenv("ES_HOST", "localhost")
+        es_port = int(os.getenv("ES_PORT", 9200))
+        es_index = os.getenv("ES_INDEX", "database-events")
+        
+        try:
+            es_client = Elasticsearch(
+                [{'host': es_host, 'port': es_port}],
+                retry_on_timeout=True,
+                max_retries=3
+            )
+        except TypeError:
+            es_client = Elasticsearch(
+                hosts=[{'host': es_host, 'port': es_port}],
+                retry_on_timeout=True,
+                max_retries=3
+            )
+        
+        try:
+            es_client.info()
+        except Exception as conn_error:
+            logger.warning(f"Elasticsearch connection test failed: {conn_error}. Skipping indexing.")
+            sys.stdout.flush()
+            return
+            
+        try:
+            if not es_client.indices.exists(index=es_index):
+                es_client.indices.create(index=es_index)
+                logger.info(f"Created Elasticsearch index: {es_index}")
+        except AttributeError:
+            if not es_client.indices.exists(index=es_index):
+                es_client.indices.create(index=es_index, update_all_types=False)
+                logger.info(f"Created Elasticsearch index: {es_index}")
+        except Exception as index_error:
+            logger.warning(f"Index check/create failed: {index_error}")
+            
+        doc = {
+            'event_id': event.id,
+            'csv_data_id': event.csv_data_id,
+            'event_type': event.event_type,
+            'data': event.data,
+            'produced': event.produced,
+            'created_at': event.created_at.isoformat() if event.created_at else None,
+            'processed_at': datetime.now().isoformat()
+        }
+        
+        try:
+            response = es_client.index(index=es_index, document=doc)
+        except TypeError:
+            response = es_client.index(index=es_index, body=doc)
+            
+        result = response.get('result', 'unknown') if isinstance(response, dict) else 'indexed'
+        logger.info(f"Event indexed to Elasticsearch: ID={event.id}, ES Response={result}")
+        
+    except Exception as e:
+        logger.error(f"Failed to index event {event.id} to Elasticsearch: {e}")
+        logger.error(f"Error details: {type(e).__name__}: {str(e)}")
+    
     sys.stdout.flush()
 
 def signal_handler(signum, frame, logger, producer, consumer):

@@ -45,3 +45,452 @@
 2025-12-20 21:17:36,761 - __main__ [INFO]: Received shutdown signal: 2
 2025-12-20 21:17:36,761 - lib.event_producer [INFO]: Stopping event producer
 2025-12-20 21:17:36,761 - lib.event_consumer [INFO]: Stopping event consumer
+2025-12-22 08:11:12,193 - __main__ [INFO]: ------------------------------
+2025-12-22 08:11:12,198 - __main__ [INFO]: DATABASE EVENT MONITOR APPLICATION STARTING
+2025-12-22 08:11:12,198 - __main__ [INFO]: ------------------------------
+2025-12-22 08:11:12,198 - __main__ [INFO]: Create database configuration ...
+2025-12-22 08:11:12,199 - __main__ [INFO]: Creating database connection ...
+2025-12-22 08:11:12,312 - lib.database.database [INFO]: Database connection pool created successfully
+2025-12-22 08:11:12,312 - __main__ [INFO]: Creating event queue ...
+2025-12-22 08:11:12,313 - __main__ [INFO]: Creating producer and consumer ...
+2025-12-22 08:11:12,313 - __main__ [INFO]: Starting producer and consumer threads ...
+2025-12-22 08:11:12,314 - lib.event_producer [INFO]: Starting event producer
+2025-12-22 08:11:12,314 - lib.event_consumer [INFO]: Starting event consumer
+2025-12-22 08:11:12,314 - lib.database.database [INFO]: Database connection acquired from pool
+2025-12-22 08:11:12,315 - __main__ [INFO]: Application started successfully!
+2025-12-22 08:11:12,315 - __main__ [INFO]: Monitoring for database events. Press Ctr+C to stop.
+2025-12-22 08:11:12,316 - __main__ [INFO]: ==============================
+2025-12-22 08:11:12,332 - lib.database.database [INFO]: Query executed successfully: 
+                SELECT id, csv_data_id, event_type, data, produced, created_at
+                FROM csv_events 
+                WHERE produced = 0 
+                ORDER BY created_at ASC
+                
+2025-12-22 08:11:12,335 - lib.event_producer [INFO]: Fetched 0 unprocessed events
+2025-12-22 08:12:12,336 - lib.database.database [INFO]: Database connection acquired from pool
+2025-12-22 08:12:12,343 - lib.database.database [INFO]: Query executed successfully: 
+                SELECT id, csv_data_id, event_type, data, produced, created_at
+                FROM csv_events 
+                WHERE produced = 0 
+                ORDER BY created_at ASC
+                
+2025-12-22 08:12:12,345 - lib.event_producer [INFO]: Fetched 0 unprocessed events
+2025-12-22 08:13:12,346 - lib.database.database [INFO]: Database connection acquired from pool
+2025-12-22 08:13:12,353 - lib.database.database [INFO]: Query executed successfully: 
+                SELECT id, csv_data_id, event_type, data, produced, created_at
+                FROM csv_events 
+                WHERE produced = 0 
+                ORDER BY created_at ASC
+                
+2025-12-22 08:13:12,355 - lib.event [INFO]: JSON payload parsed for csv_data_id=6
+2025-12-22 08:13:12,355 - lib.event [INFO]: DbEvent created: id=3, csv_data_id=6, event_type=insert
+2025-12-22 08:13:12,356 - lib.event_producer [INFO]: Fetched 1 unprocessed events
+2025-12-22 08:13:12,356 - lib.event_producer [INFO]: Produced event: ID=3, Type=insert
+2025-12-22 08:13:12,356 - lib.event_consumer [INFO]: Processing event: ID=3, Type=insert
+2025-12-22 08:13:12,356 - lib.database.database [INFO]: Database connection acquired from pool
+2025-12-22 08:13:12,357 - lib.event_consumer [INFO]: DbEvent(id=3, csv_data_id=6, event_type='insert', data={'id': 6, 'name': 'Book', 'email': 'bob@example.com', 'amount': 20.25, 'status': 'processed', 'created_at': '2025-12-22 08:12:13.000000', 'category_id': 2}, produced=False, created_at=datetime.datetime(2025, 12, 22, 8, 12, 13))
+2025-12-22 08:13:12,357 - __main__ [INFO]: Event received: ID=3, Type=insert
+2025-12-22 08:13:12,358 - __main__ [ERROR]: Failed to index event 3 to Elasticsearch: name 'db_config' is not defined
+2025-12-22 08:13:12,364 - lib.database.database [INFO]: Update query executed successfully: 
+                UPDATE csv_events SET produced = 1
+                WHERE id IN
+                (%s), affected rows: 1
+2025-12-22 08:13:12,366 - lib.event_producer [INFO]: Marked 1 events as processed
+2025-12-22 08:13:43,845 - __main__ [INFO]: Received shutdown signal: 2
+2025-12-22 08:13:43,846 - lib.event_producer [INFO]: Stopping event producer
+2025-12-22 08:13:43,846 - lib.event_consumer [INFO]: Stopping event consumer
+2025-12-22 08:13:43,846 - __main__ [INFO]: Application shutdown complete
+2025-12-22 08:13:44,250 - __main__ [INFO]: Received shutdown signal: 2
+2025-12-22 08:13:44,250 - lib.event_producer [INFO]: Stopping event producer
+2025-12-22 08:13:44,250 - lib.event_consumer [INFO]: Stopping event consumer
+2025-12-22 08:15:23,143 - __main__ [INFO]: ------------------------------
+2025-12-22 08:15:23,143 - __main__ [INFO]: DATABASE EVENT MONITOR APPLICATION STARTING
+2025-12-22 08:15:23,143 - __main__ [INFO]: ------------------------------
+2025-12-22 08:15:23,144 - __main__ [INFO]: Create database configuration ...
+2025-12-22 08:15:23,144 - __main__ [INFO]: Creating database connection ...
+2025-12-22 08:15:23,188 - lib.database.database [INFO]: Database connection pool created successfully
+2025-12-22 08:15:23,188 - __main__ [INFO]: Creating event queue ...
+2025-12-22 08:15:23,188 - __main__ [INFO]: Creating producer and consumer ...
+2025-12-22 08:15:23,188 - __main__ [INFO]: Starting producer and consumer threads ...
+2025-12-22 08:15:23,189 - lib.event_producer [INFO]: Starting event producer
+2025-12-22 08:15:23,189 - lib.event_consumer [INFO]: Starting event consumer
+2025-12-22 08:15:23,189 - __main__ [INFO]: Application started successfully!
+2025-12-22 08:15:23,189 - __main__ [INFO]: Monitoring for database events. Press Ctr+C to stop.
+2025-12-22 08:15:23,189 - __main__ [INFO]: ==============================
+2025-12-22 08:15:23,189 - lib.database.database [INFO]: Database connection acquired from pool
+2025-12-22 08:15:23,190 - lib.database.database [INFO]: Query executed successfully: 
+                SELECT id, csv_data_id, event_type, data, produced, created_at
+                FROM csv_events 
+                WHERE produced = 0 
+                ORDER BY created_at ASC
+                
+2025-12-22 08:15:23,191 - lib.event_producer [INFO]: Fetched 0 unprocessed events
+2025-12-22 08:16:23,192 - lib.database.database [INFO]: Database connection acquired from pool
+2025-12-22 08:16:23,199 - lib.database.database [INFO]: Query executed successfully: 
+                SELECT id, csv_data_id, event_type, data, produced, created_at
+                FROM csv_events 
+                WHERE produced = 0 
+                ORDER BY created_at ASC
+                
+2025-12-22 08:16:23,201 - lib.event [INFO]: JSON payload parsed for csv_data_id=7
+2025-12-22 08:16:23,202 - lib.event [INFO]: DbEvent created: id=4, csv_data_id=7, event_type=insert
+2025-12-22 08:16:23,202 - lib.event_producer [INFO]: Fetched 1 unprocessed events
+2025-12-22 08:16:23,202 - lib.event_producer [INFO]: Produced event: ID=4, Type=insert
+2025-12-22 08:16:23,203 - lib.event_consumer [INFO]: Processing event: ID=4, Type=insert
+2025-12-22 08:16:23,203 - lib.event_consumer [INFO]: DbEvent(id=4, csv_data_id=7, event_type='insert', data={'id': 7, 'name': 'Tv', 'email': 'eve@example.com', 'amount': 1231.25, 'status': 'processed', 'created_at': '2025-12-22 08:16:20.000000', 'category_id': 1}, produced=False, created_at=datetime.datetime(2025, 12, 22, 8, 16, 20))
+2025-12-22 08:16:23,204 - lib.database.database [INFO]: Database connection acquired from pool
+2025-12-22 08:16:23,204 - __main__ [INFO]: Event received: ID=4, Type=insert
+2025-12-22 08:16:23,214 - elastic_transport.transport [INFO]: POST http://localhost:9200/database-events/_doc [status:N/A duration:0.005s]
+2025-12-22 08:16:23,215 - elastic_transport.node_pool [WARNING]: Node <Urllib3HttpNode(http://localhost:9200)> has failed for 1 times in a row, putting on 1 second timeout
+2025-12-22 08:16:23,215 - elastic_transport.transport [WARNING]: Retrying request after failure (attempt 0 of 3)
+Traceback (most recent call last):
+  File "/home/boby/Public/producer-consumer/env/lib/python3.12/site-packages/urllib3/connection.py", line 204, in _new_conn
+    sock = connection.create_connection(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/boby/Public/producer-consumer/env/lib/python3.12/site-packages/urllib3/util/connection.py", line 85, in create_connection
+    raise err
+  File "/home/boby/Public/producer-consumer/env/lib/python3.12/site-packages/urllib3/util/connection.py", line 73, in create_connection
+    sock.connect(sa)
+ConnectionRefusedError: [Errno 111] Connection refused
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/boby/Public/producer-consumer/env/lib/python3.12/site-packages/elastic_transport/_node/_http_urllib3.py", line 167, in perform_request
+    response = self.pool.urlopen(
+               ^^^^^^^^^^^^^^^^^^
+  File "/home/boby/Public/producer-consumer/env/lib/python3.12/site-packages/urllib3/connectionpool.py", line 841, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "/home/boby/Public/producer-consumer/env/lib/python3.12/site-packages/urllib3/util/retry.py", line 449, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/boby/Public/producer-consumer/env/lib/python3.12/site-packages/urllib3/util/util.py", line 39, in reraise
+    raise value
+  File "/home/boby/Public/producer-consumer/env/lib/python3.12/site-packages/urllib3/connectionpool.py", line 787, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "/home/boby/Public/producer-consumer/env/lib/python3.12/site-packages/urllib3/connectionpool.py", line 493, in _make_request
+    conn.request(
+  File "/home/boby/Public/producer-consumer/env/lib/python3.12/site-packages/urllib3/connection.py", line 500, in request
+    self.endheaders()
+  File "/usr/local/lib/python3.12/http/client.py", line 1314, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+  File "/usr/local/lib/python3.12/http/client.py", line 1074, in _send_output
+    self.send(msg)
+  File "/usr/local/lib/python3.12/http/client.py", line 1018, in send
+    self.connect()
+  File "/home/boby/Public/producer-consumer/env/lib/python3.12/site-packages/urllib3/connection.py", line 331, in connect
+    self.sock = self._new_conn()
+                ^^^^^^^^^^^^^^^^
+  File "/home/boby/Public/producer-consumer/env/lib/python3.12/site-packages/urllib3/connection.py", line 219, in _new_conn
+    raise NewConnectionError(
+urllib3.exceptions.NewConnectionError: HTTPConnection(host='localhost', port=9200): Failed to establish a new connection: [Errno 111] Connection refused
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/boby/Public/producer-consumer/env/lib/python3.12/site-packages/elastic_transport/_transport.py", line 344, in perform_request
+    resp = node.perform_request(
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/boby/Public/producer-consumer/env/lib/python3.12/site-packages/elastic_transport/_node/_http_urllib3.py", line 202, in perform_request
+    raise err from e
+elastic_transport.ConnectionError: Connection error caused by: NewConnectionError(HTTPConnection(host='localhost', port=9200): Failed to establish a new connection: [Errno 111] Connection refused)
+2025-12-22 08:16:23,217 - lib.database.database [INFO]: Update query executed successfully: 
+                UPDATE csv_events SET produced = 1
+                WHERE id IN
+                (%s), affected rows: 1
+2025-12-22 08:16:23,230 - elastic_transport.transport [INFO]: POST http://localhost:9200/database-events/_doc [status:N/A duration:0.001s]
+2025-12-22 08:16:23,230 - elastic_transport.node_pool [WARNING]: Node <Urllib3HttpNode(http://localhost:9200)> has failed for 2 times in a row, putting on 2 second timeout
+2025-12-22 08:16:23,231 - elastic_transport.transport [WARNING]: Retrying request after failure (attempt 1 of 3)
+Traceback (most recent call last):
+  File "/home/boby/Public/producer-consumer/env/lib/python3.12/site-packages/urllib3/connection.py", line 204, in _new_conn
+    sock = connection.create_connection(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/boby/Public/producer-consumer/env/lib/python3.12/site-packages/urllib3/util/connection.py", line 85, in create_connection
+    raise err
+  File "/home/boby/Public/producer-consumer/env/lib/python3.12/site-packages/urllib3/util/connection.py", line 73, in create_connection
+    sock.connect(sa)
+ConnectionRefusedError: [Errno 111] Connection refused
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/boby/Public/producer-consumer/env/lib/python3.12/site-packages/elastic_transport/_node/_http_urllib3.py", line 167, in perform_request
+    response = self.pool.urlopen(
+               ^^^^^^^^^^^^^^^^^^
+  File "/home/boby/Public/producer-consumer/env/lib/python3.12/site-packages/urllib3/connectionpool.py", line 841, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "/home/boby/Public/producer-consumer/env/lib/python3.12/site-packages/urllib3/util/retry.py", line 449, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/boby/Public/producer-consumer/env/lib/python3.12/site-packages/urllib3/util/util.py", line 39, in reraise
+    raise value
+  File "/home/boby/Public/producer-consumer/env/lib/python3.12/site-packages/urllib3/connectionpool.py", line 787, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "/home/boby/Public/producer-consumer/env/lib/python3.12/site-packages/urllib3/connectionpool.py", line 493, in _make_request
+    conn.request(
+  File "/home/boby/Public/producer-consumer/env/lib/python3.12/site-packages/urllib3/connection.py", line 500, in request
+    self.endheaders()
+  File "/usr/local/lib/python3.12/http/client.py", line 1314, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+  File "/usr/local/lib/python3.12/http/client.py", line 1074, in _send_output
+    self.send(msg)
+  File "/usr/local/lib/python3.12/http/client.py", line 1018, in send
+    self.connect()
+  File "/home/boby/Public/producer-consumer/env/lib/python3.12/site-packages/urllib3/connection.py", line 331, in connect
+    self.sock = self._new_conn()
+                ^^^^^^^^^^^^^^^^
+  File "/home/boby/Public/producer-consumer/env/lib/python3.12/site-packages/urllib3/connection.py", line 219, in _new_conn
+    raise NewConnectionError(
+urllib3.exceptions.NewConnectionError: HTTPConnection(host='localhost', port=9200): Failed to establish a new connection: [Errno 111] Connection refused
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/boby/Public/producer-consumer/env/lib/python3.12/site-packages/elastic_transport/_transport.py", line 344, in perform_request
+    resp = node.perform_request(
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/boby/Public/producer-consumer/env/lib/python3.12/site-packages/elastic_transport/_node/_http_urllib3.py", line 202, in perform_request
+    raise err from e
+elastic_transport.ConnectionError: Connection error caused by: NewConnectionError(HTTPConnection(host='localhost', port=9200): Failed to establish a new connection: [Errno 111] Connection refused)
+2025-12-22 08:16:23,234 - lib.event_producer [INFO]: Marked 1 events as processed
+2025-12-22 08:16:23,235 - elastic_transport.transport [INFO]: POST http://localhost:9200/database-events/_doc [status:N/A duration:0.001s]
+2025-12-22 08:16:23,236 - elastic_transport.node_pool [WARNING]: Node <Urllib3HttpNode(http://localhost:9200)> has failed for 3 times in a row, putting on 4 second timeout
+2025-12-22 08:16:23,236 - elastic_transport.transport [WARNING]: Retrying request after failure (attempt 2 of 3)
+Traceback (most recent call last):
+  File "/home/boby/Public/producer-consumer/env/lib/python3.12/site-packages/urllib3/connection.py", line 204, in _new_conn
+    sock = connection.create_connection(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/boby/Public/producer-consumer/env/lib/python3.12/site-packages/urllib3/util/connection.py", line 85, in create_connection
+    raise err
+  File "/home/boby/Public/producer-consumer/env/lib/python3.12/site-packages/urllib3/util/connection.py", line 73, in create_connection
+    sock.connect(sa)
+ConnectionRefusedError: [Errno 111] Connection refused
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/boby/Public/producer-consumer/env/lib/python3.12/site-packages/elastic_transport/_node/_http_urllib3.py", line 167, in perform_request
+    response = self.pool.urlopen(
+               ^^^^^^^^^^^^^^^^^^
+  File "/home/boby/Public/producer-consumer/env/lib/python3.12/site-packages/urllib3/connectionpool.py", line 841, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "/home/boby/Public/producer-consumer/env/lib/python3.12/site-packages/urllib3/util/retry.py", line 449, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/boby/Public/producer-consumer/env/lib/python3.12/site-packages/urllib3/util/util.py", line 39, in reraise
+    raise value
+  File "/home/boby/Public/producer-consumer/env/lib/python3.12/site-packages/urllib3/connectionpool.py", line 787, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "/home/boby/Public/producer-consumer/env/lib/python3.12/site-packages/urllib3/connectionpool.py", line 493, in _make_request
+    conn.request(
+  File "/home/boby/Public/producer-consumer/env/lib/python3.12/site-packages/urllib3/connection.py", line 500, in request
+    self.endheaders()
+  File "/usr/local/lib/python3.12/http/client.py", line 1314, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+  File "/usr/local/lib/python3.12/http/client.py", line 1074, in _send_output
+    self.send(msg)
+  File "/usr/local/lib/python3.12/http/client.py", line 1018, in send
+    self.connect()
+  File "/home/boby/Public/producer-consumer/env/lib/python3.12/site-packages/urllib3/connection.py", line 331, in connect
+    self.sock = self._new_conn()
+                ^^^^^^^^^^^^^^^^
+  File "/home/boby/Public/producer-consumer/env/lib/python3.12/site-packages/urllib3/connection.py", line 219, in _new_conn
+    raise NewConnectionError(
+urllib3.exceptions.NewConnectionError: HTTPConnection(host='localhost', port=9200): Failed to establish a new connection: [Errno 111] Connection refused
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/boby/Public/producer-consumer/env/lib/python3.12/site-packages/elastic_transport/_transport.py", line 344, in perform_request
+    resp = node.perform_request(
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/boby/Public/producer-consumer/env/lib/python3.12/site-packages/elastic_transport/_node/_http_urllib3.py", line 202, in perform_request
+    raise err from e
+elastic_transport.ConnectionError: Connection error caused by: NewConnectionError(HTTPConnection(host='localhost', port=9200): Failed to establish a new connection: [Errno 111] Connection refused)
+2025-12-22 08:16:23,239 - elastic_transport.transport [INFO]: POST http://localhost:9200/database-events/_doc [status:N/A duration:0.001s]
+2025-12-22 08:16:23,239 - elastic_transport.node_pool [WARNING]: Node <Urllib3HttpNode(http://localhost:9200)> has failed for 4 times in a row, putting on 8 second timeout
+2025-12-22 08:16:23,239 - __main__ [ERROR]: Failed to index event 4 to Elasticsearch: Connection error caused by: ConnectionError(Connection error caused by: NewConnectionError(HTTPConnection(host='localhost', port=9200): Failed to establish a new connection: [Errno 111] Connection refused))
+2025-12-22 08:16:37,398 - __main__ [INFO]: Received shutdown signal: 2
+2025-12-22 08:16:37,398 - lib.event_producer [INFO]: Stopping event producer
+2025-12-22 08:16:37,398 - lib.event_consumer [INFO]: Stopping event consumer
+2025-12-22 08:16:37,399 - __main__ [INFO]: Application shutdown complete
+2025-12-22 08:17:17,046 - __main__ [INFO]: Received shutdown signal: 2
+2025-12-22 08:17:17,046 - lib.event_producer [INFO]: Stopping event producer
+2025-12-22 08:17:17,046 - lib.event_consumer [INFO]: Stopping event consumer
+2025-12-22 08:29:00,060 - __main__ [INFO]: ------------------------------
+2025-12-22 08:29:00,060 - __main__ [INFO]: DATABASE EVENT MONITOR APPLICATION STARTING
+2025-12-22 08:29:00,061 - __main__ [INFO]: ------------------------------
+2025-12-22 08:29:00,061 - __main__ [INFO]: Create database configuration ...
+2025-12-22 08:29:00,061 - __main__ [INFO]: Creating database connection ...
+2025-12-22 08:29:00,119 - lib.database.database [INFO]: Database connection pool created successfully
+2025-12-22 08:29:00,119 - __main__ [INFO]: Creating event queue ...
+2025-12-22 08:29:00,119 - __main__ [INFO]: Creating producer and consumer ...
+2025-12-22 08:29:00,120 - __main__ [INFO]: Starting producer and consumer threads ...
+2025-12-22 08:29:00,120 - lib.event_producer [INFO]: Starting event producer
+2025-12-22 08:29:00,120 - lib.event_consumer [INFO]: Starting event consumer
+2025-12-22 08:29:00,120 - __main__ [INFO]: Application started successfully!
+2025-12-22 08:29:00,121 - __main__ [INFO]: Monitoring for database events. Press Ctr+C to stop.
+2025-12-22 08:29:00,121 - __main__ [INFO]: ==============================
+2025-12-22 08:29:00,121 - lib.database.database [INFO]: Database connection acquired from pool
+2025-12-22 08:29:00,122 - lib.database.database [INFO]: Query executed successfully: 
+                SELECT id, csv_data_id, event_type, data, produced, created_at
+                FROM csv_events 
+                WHERE produced = 0 
+                ORDER BY created_at ASC
+                
+2025-12-22 08:29:00,123 - lib.event [INFO]: JSON payload parsed for csv_data_id=8
+2025-12-22 08:29:00,123 - lib.event [INFO]: DbEvent created: id=5, csv_data_id=8, event_type=insert
+2025-12-22 08:29:00,123 - lib.event_producer [INFO]: Fetched 1 unprocessed events
+2025-12-22 08:29:00,123 - lib.event_producer [INFO]: Produced event: ID=5, Type=insert
+2025-12-22 08:29:00,123 - lib.event_consumer [INFO]: Processing event: ID=5, Type=insert
+2025-12-22 08:29:00,123 - lib.event_consumer [INFO]: DbEvent(id=5, csv_data_id=8, event_type='insert', data={'id': 8, 'name': 'Book', 'email': 'eve@example.com', 'amount': 15.0, 'status': 'processed', 'created_at': '2025-12-22 08:28:46.000000', 'category_id': 2}, produced=False, created_at=datetime.datetime(2025, 12, 22, 8, 28, 46))
+2025-12-22 08:29:00,123 - lib.database.database [INFO]: Database connection acquired from pool
+2025-12-22 08:29:00,123 - __main__ [INFO]: Event received: ID=5, Type=insert
+2025-12-22 08:29:00,123 - __main__ [ERROR]: Failed to index event 5 to Elasticsearch: Elasticsearch.__init__() got an unexpected keyword argument 'timeout'
+2025-12-22 08:29:00,128 - lib.database.database [INFO]: Update query executed successfully: 
+                UPDATE csv_events SET produced = 1
+                WHERE id IN
+                (%s), affected rows: 1
+2025-12-22 08:29:00,130 - lib.event_producer [INFO]: Marked 1 events as processed
+2025-12-22 08:29:20,448 - __main__ [INFO]: Received shutdown signal: 2
+2025-12-22 08:29:20,449 - lib.event_producer [INFO]: Stopping event producer
+2025-12-22 08:29:20,449 - lib.event_consumer [INFO]: Stopping event consumer
+2025-12-22 08:29:20,449 - __main__ [INFO]: Application shutdown complete
+2025-12-22 08:29:22,071 - __main__ [INFO]: Received shutdown signal: 2
+2025-12-22 08:29:22,071 - lib.event_producer [INFO]: Stopping event producer
+2025-12-22 08:29:22,071 - lib.event_consumer [INFO]: Stopping event consumer
+2025-12-22 08:31:57,752 - __main__ [INFO]: ------------------------------
+2025-12-22 08:31:57,752 - __main__ [INFO]: DATABASE EVENT MONITOR APPLICATION STARTING
+2025-12-22 08:31:57,752 - __main__ [INFO]: ------------------------------
+2025-12-22 08:31:57,753 - __main__ [INFO]: Create database configuration ...
+2025-12-22 08:31:57,753 - __main__ [INFO]: Creating database connection ...
+2025-12-22 08:31:57,799 - lib.database.database [INFO]: Database connection pool created successfully
+2025-12-22 08:31:57,800 - __main__ [INFO]: Creating event queue ...
+2025-12-22 08:31:57,800 - __main__ [INFO]: Creating producer and consumer ...
+2025-12-22 08:31:57,800 - __main__ [INFO]: Starting producer and consumer threads ...
+2025-12-22 08:31:57,800 - lib.event_producer [INFO]: Starting event producer
+2025-12-22 08:31:57,800 - lib.event_consumer [INFO]: Starting event consumer
+2025-12-22 08:31:57,800 - __main__ [INFO]: Application started successfully!
+2025-12-22 08:31:57,801 - lib.database.database [INFO]: Database connection acquired from pool
+2025-12-22 08:31:57,801 - __main__ [INFO]: Monitoring for database events. Press Ctr+C to stop.
+2025-12-22 08:31:57,801 - __main__ [INFO]: ==============================
+2025-12-22 08:31:57,802 - lib.database.database [INFO]: Query executed successfully: 
+                SELECT id, csv_data_id, event_type, data, produced, created_at
+                FROM csv_events 
+                WHERE produced = 0 
+                ORDER BY created_at ASC
+                
+2025-12-22 08:31:57,803 - lib.event [INFO]: JSON payload parsed for csv_data_id=9
+2025-12-22 08:31:57,803 - lib.event [INFO]: DbEvent created: id=6, csv_data_id=9, event_type=insert
+2025-12-22 08:31:57,803 - lib.event_producer [INFO]: Fetched 1 unprocessed events
+2025-12-22 08:31:57,803 - lib.event_producer [INFO]: Produced event: ID=6, Type=insert
+2025-12-22 08:31:57,803 - lib.event_consumer [INFO]: Processing event: ID=6, Type=insert
+2025-12-22 08:31:57,803 - lib.database.database [INFO]: Database connection acquired from pool
+2025-12-22 08:31:57,803 - lib.event_consumer [INFO]: DbEvent(id=6, csv_data_id=9, event_type='insert', data={'id': 9, 'name': 'Book', 'email': 'dave@example.com', 'amount': 50.0, 'status': 'processed', 'created_at': '2025-12-22 08:31:55.000000', 'category_id': 2}, produced=False, created_at=datetime.datetime(2025, 12, 22, 8, 31, 55))
+2025-12-22 08:31:57,804 - __main__ [INFO]: Event received: ID=6, Type=insert
+2025-12-22 08:31:57,809 - lib.database.database [INFO]: Update query executed successfully: 
+                UPDATE csv_events SET produced = 1
+                WHERE id IN
+                (%s), affected rows: 1
+2025-12-22 08:31:57,810 - lib.event_producer [INFO]: Marked 1 events as processed
+2025-12-22 08:31:57,812 - elastic_transport.transport [INFO]: HEAD http://localhost:9200/ [status:400 duration:0.008s]
+2025-12-22 08:31:57,813 - __main__ [WARNING]: Elasticsearch is not available. Skipping indexing.
+2025-12-22 08:32:25,735 - __main__ [INFO]: Received shutdown signal: 2
+2025-12-22 08:32:25,735 - lib.event_producer [INFO]: Stopping event producer
+2025-12-22 08:32:25,735 - lib.event_consumer [INFO]: Stopping event consumer
+2025-12-22 08:32:25,736 - __main__ [INFO]: Application shutdown complete
+2025-12-22 08:32:26,278 - __main__ [INFO]: Received shutdown signal: 2
+2025-12-22 08:32:26,278 - lib.event_producer [INFO]: Stopping event producer
+2025-12-22 08:32:26,279 - lib.event_consumer [INFO]: Stopping event consumer
+2025-12-22 08:35:04,196 - __main__ [INFO]: ------------------------------
+2025-12-22 08:35:04,196 - __main__ [INFO]: DATABASE EVENT MONITOR APPLICATION STARTING
+2025-12-22 08:35:04,196 - __main__ [INFO]: ------------------------------
+2025-12-22 08:35:04,196 - __main__ [INFO]: Create database configuration ...
+2025-12-22 08:35:04,196 - __main__ [INFO]: Creating database connection ...
+2025-12-22 08:35:04,242 - lib.database.database [INFO]: Database connection pool created successfully
+2025-12-22 08:35:04,242 - __main__ [INFO]: Creating event queue ...
+2025-12-22 08:35:04,242 - __main__ [INFO]: Creating producer and consumer ...
+2025-12-22 08:35:04,242 - __main__ [INFO]: Starting producer and consumer threads ...
+2025-12-22 08:35:04,242 - lib.event_producer [INFO]: Starting event producer
+2025-12-22 08:35:04,243 - lib.event_consumer [INFO]: Starting event consumer
+2025-12-22 08:35:04,243 - __main__ [INFO]: Application started successfully!
+2025-12-22 08:35:04,243 - lib.database.database [INFO]: Database connection acquired from pool
+2025-12-22 08:35:04,243 - __main__ [INFO]: Monitoring for database events. Press Ctr+C to stop.
+2025-12-22 08:35:04,243 - __main__ [INFO]: ==============================
+2025-12-22 08:35:04,244 - lib.database.database [INFO]: Query executed successfully: 
+                SELECT id, csv_data_id, event_type, data, produced, created_at
+                FROM csv_events 
+                WHERE produced = 0 
+                ORDER BY created_at ASC
+                
+2025-12-22 08:35:04,245 - lib.event [INFO]: JSON payload parsed for csv_data_id=10
+2025-12-22 08:35:04,245 - lib.event [INFO]: DbEvent created: id=7, csv_data_id=10, event_type=insert
+2025-12-22 08:35:04,245 - lib.event_producer [INFO]: Fetched 1 unprocessed events
+2025-12-22 08:35:04,245 - lib.event_producer [INFO]: Produced event: ID=7, Type=insert
+2025-12-22 08:35:04,245 - lib.event_consumer [INFO]: Processing event: ID=7, Type=insert
+2025-12-22 08:35:04,246 - lib.database.database [INFO]: Database connection acquired from pool
+2025-12-22 08:35:04,246 - lib.event_consumer [INFO]: DbEvent(id=7, csv_data_id=10, event_type='insert', data={'id': 10, 'name': 'Phone', 'email': 'dave@example.com', 'amount': 1000.0, 'status': 'processed', 'created_at': '2025-12-22 08:35:00.000000', 'category_id': 1}, produced=False, created_at=datetime.datetime(2025, 12, 22, 8, 35))
+2025-12-22 08:35:04,246 - __main__ [INFO]: Event received: ID=7, Type=insert
+2025-12-22 08:35:04,250 - lib.database.database [INFO]: Update query executed successfully: 
+                UPDATE csv_events SET produced = 1
+                WHERE id IN
+                (%s), affected rows: 1
+2025-12-22 08:35:04,251 - lib.event_producer [INFO]: Marked 1 events as processed
+2025-12-22 08:35:04,254 - elastic_transport.transport [INFO]: GET http://localhost:9200/_cluster/health [status:400 duration:0.007s]
+2025-12-22 08:35:04,254 - __main__ [WARNING]: Elasticsearch health check failed: BadRequestError(400, 'media_type_header_exception', 'Invalid media-type value on headers [Accept, Content-Type]', Accept version must be either version 8 or 7, but found 9. Accept=application/vnd.elasticsearch+json; compatible-with=9). Skipping indexing.
+2025-12-22 08:35:15,836 - __main__ [INFO]: Received shutdown signal: 2
+2025-12-22 08:35:15,837 - lib.event_producer [INFO]: Stopping event producer
+2025-12-22 08:35:15,837 - lib.event_consumer [INFO]: Stopping event consumer
+2025-12-22 08:35:15,837 - __main__ [INFO]: Application shutdown complete
+2025-12-22 08:35:16,062 - __main__ [INFO]: Received shutdown signal: 2
+2025-12-22 08:35:16,062 - lib.event_producer [INFO]: Stopping event producer
+2025-12-22 08:35:16,062 - lib.event_consumer [INFO]: Stopping event consumer
+2025-12-22 08:38:15,796 - __main__ [INFO]: ------------------------------
+2025-12-22 08:38:15,796 - __main__ [INFO]: DATABASE EVENT MONITOR APPLICATION STARTING
+2025-12-22 08:38:15,796 - __main__ [INFO]: ------------------------------
+2025-12-22 08:38:15,797 - __main__ [INFO]: Create database configuration ...
+2025-12-22 08:38:15,797 - __main__ [INFO]: Creating database connection ...
+2025-12-22 08:38:15,844 - lib.database.database [INFO]: Database connection pool created successfully
+2025-12-22 08:38:15,844 - __main__ [INFO]: Creating event queue ...
+2025-12-22 08:38:15,844 - __main__ [INFO]: Creating producer and consumer ...
+2025-12-22 08:38:15,844 - __main__ [INFO]: Starting producer and consumer threads ...
+2025-12-22 08:38:15,845 - lib.event_producer [INFO]: Starting event producer
+2025-12-22 08:38:15,845 - lib.event_consumer [INFO]: Starting event consumer
+2025-12-22 08:38:15,845 - lib.database.database [INFO]: Database connection acquired from pool
+2025-12-22 08:38:15,845 - __main__ [INFO]: Application started successfully!
+2025-12-22 08:38:15,845 - __main__ [INFO]: Monitoring for database events. Press Ctr+C to stop.
+2025-12-22 08:38:15,846 - __main__ [INFO]: ==============================
+2025-12-22 08:38:15,846 - lib.database.database [INFO]: Query executed successfully: 
+                SELECT id, csv_data_id, event_type, data, produced, created_at
+                FROM csv_events 
+                WHERE produced = 0 
+                ORDER BY created_at ASC
+                
+2025-12-22 08:38:15,847 - lib.event [INFO]: JSON payload parsed for csv_data_id=14
+2025-12-22 08:38:15,848 - lib.event [INFO]: DbEvent created: id=8, csv_data_id=14, event_type=insert
+2025-12-22 08:38:15,848 - lib.event_producer [INFO]: Fetched 1 unprocessed events
+2025-12-22 08:38:15,848 - lib.event_producer [INFO]: Produced event: ID=8, Type=insert
+2025-12-22 08:38:15,848 - lib.event_consumer [INFO]: Processing event: ID=8, Type=insert
+2025-12-22 08:38:15,848 - lib.event_consumer [INFO]: DbEvent(id=8, csv_data_id=14, event_type='insert', data={'id': 14, 'name': 'Washingmachine', 'email': 'bob@example.com', 'amount': 1250.5, 'status': 'processed', 'created_at': '2025-12-22 08:38:11.000000', 'category_id': 5}, produced=False, created_at=datetime.datetime(2025, 12, 22, 8, 38, 11))
+2025-12-22 08:38:15,848 - lib.database.database [INFO]: Database connection acquired from pool
+2025-12-22 08:38:15,848 - __main__ [INFO]: Event received: ID=8, Type=insert
+2025-12-22 08:38:15,849 - __main__ [ERROR]: Failed to index event 8 to Elasticsearch: NodeConfig.__init__() missing 1 required positional argument: 'scheme'
+2025-12-22 08:38:15,849 - __main__ [ERROR]: Error details: TypeError: NodeConfig.__init__() missing 1 required positional argument: 'scheme'
+2025-12-22 08:38:15,852 - lib.database.database [INFO]: Update query executed successfully: 
+                UPDATE csv_events SET produced = 1
+                WHERE id IN
+                (%s), affected rows: 1
+2025-12-22 08:38:15,853 - lib.event_producer [INFO]: Marked 1 events as processed
+2025-12-22 08:38:34,303 - __main__ [INFO]: Received shutdown signal: 2
+2025-12-22 08:38:34,303 - lib.event_producer [INFO]: Stopping event producer
+2025-12-22 08:38:34,303 - lib.event_consumer [INFO]: Stopping event consumer
+2025-12-22 08:38:34,303 - __main__ [INFO]: Application shutdown complete
+2025-12-22 08:38:34,698 - __main__ [INFO]: Received shutdown signal: 2
+2025-12-22 08:38:34,699 - lib.event_producer [INFO]: Stopping event producer
+2025-12-22 08:38:34,699 - lib.event_consumer [INFO]: Stopping event consumer
