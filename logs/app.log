@@ -494,3 +494,107 @@ elastic_transport.ConnectionError: Connection error caused by: NewConnectionErro
 2025-12-22 08:38:34,698 - __main__ [INFO]: Received shutdown signal: 2
 2025-12-22 08:38:34,699 - lib.event_producer [INFO]: Stopping event producer
 2025-12-22 08:38:34,699 - lib.event_consumer [INFO]: Stopping event consumer
+2025-12-27 08:44:52,216 - __main__ [INFO]: ------------------------------
+2025-12-27 08:44:52,217 - __main__ [INFO]: DATABASE EVENT MONITOR APPLICATION STARTING
+2025-12-27 08:44:52,217 - __main__ [INFO]: ------------------------------
+2025-12-27 08:44:52,218 - __main__ [INFO]: Create database configuration ...
+2025-12-27 08:44:52,218 - __main__ [INFO]: Creating database connection ...
+2025-12-27 08:44:52,356 - lib.database.database [INFO]: Database connection pool created successfully
+2025-12-27 08:44:52,356 - __main__ [INFO]: Creating event queue ...
+2025-12-27 08:44:52,356 - __main__ [INFO]: Creating producer and consumer ...
+2025-12-27 08:44:52,356 - __main__ [INFO]: Starting producer and consumer threads ...
+2025-12-27 08:44:52,357 - lib.event_producer [INFO]: Starting event producer
+2025-12-27 08:44:52,357 - lib.event_consumer [INFO]: Starting event consumer
+2025-12-27 08:44:52,357 - __main__ [INFO]: Application started successfully!
+2025-12-27 08:44:52,357 - __main__ [INFO]: Monitoring for database events. Press Ctr+C to stop.
+2025-12-27 08:44:52,357 - __main__ [INFO]: ==============================
+2025-12-27 08:44:52,357 - lib.database.database [INFO]: Database connection acquired from pool
+2025-12-27 08:44:52,402 - lib.database.database [INFO]: Query executed successfully: 
+                SELECT id, csv_data_id, event_type, data, produced, created_at
+                FROM csv_events 
+                WHERE produced = 0 
+                ORDER BY created_at ASC
+                
+2025-12-27 08:44:52,406 - lib.event_producer [INFO]: Fetched 0 unprocessed events
+2025-12-27 08:45:52,407 - lib.database.database [INFO]: Database connection acquired from pool
+2025-12-27 08:45:52,409 - lib.database.database [INFO]: Query executed successfully: 
+                SELECT id, csv_data_id, event_type, data, produced, created_at
+                FROM csv_events 
+                WHERE produced = 0 
+                ORDER BY created_at ASC
+                
+2025-12-27 08:45:52,411 - lib.event_producer [INFO]: Fetched 0 unprocessed events
+2025-12-27 08:46:52,412 - lib.database.database [INFO]: Database connection acquired from pool
+2025-12-27 08:46:52,415 - lib.database.database [INFO]: Query executed successfully: 
+                SELECT id, csv_data_id, event_type, data, produced, created_at
+                FROM csv_events 
+                WHERE produced = 0 
+                ORDER BY created_at ASC
+                
+2025-12-27 08:46:52,416 - lib.event_producer [INFO]: Fetched 0 unprocessed events
+2025-12-27 08:47:52,417 - lib.database.database [INFO]: Database connection acquired from pool
+2025-12-27 08:47:52,420 - lib.database.database [INFO]: Query executed successfully: 
+                SELECT id, csv_data_id, event_type, data, produced, created_at
+                FROM csv_events 
+                WHERE produced = 0 
+                ORDER BY created_at ASC
+                
+2025-12-27 08:47:52,422 - lib.event_producer [INFO]: Fetched 0 unprocessed events
+2025-12-27 08:48:52,423 - lib.database.database [INFO]: Database connection acquired from pool
+2025-12-27 08:48:52,425 - lib.database.database [INFO]: Query executed successfully: 
+                SELECT id, csv_data_id, event_type, data, produced, created_at
+                FROM csv_events 
+                WHERE produced = 0 
+                ORDER BY created_at ASC
+                
+2025-12-27 08:48:52,427 - lib.event [INFO]: JSON payload parsed for csv_data_id=15
+2025-12-27 08:48:52,427 - lib.event [INFO]: DbEvent created: id=9, csv_data_id=15, event_type=insert
+2025-12-27 08:48:52,427 - lib.event_producer [INFO]: Fetched 1 unprocessed events
+2025-12-27 08:48:52,428 - lib.event_producer [INFO]: Produced event: ID=9, Type=insert
+2025-12-27 08:48:52,428 - lib.event_consumer [INFO]: Processing event: ID=9, Type=insert
+2025-12-27 08:48:52,428 - lib.event_consumer [INFO]: DbEvent(id=9, csv_data_id=15, event_type='insert', data={'id': 15, 'name': 'Machine', 'email': 'tod@example.com', 'amount': 390.0, 'status': 'pending', 'created_at': '2025-12-27 08:48:24.000000', 'category_id': 5}, produced=False, created_at=datetime.datetime(2025, 12, 27, 8, 48, 24))
+2025-12-27 08:48:52,429 - __main__ [INFO]: Event received: ID=9, Type=insert
+2025-12-27 08:48:52,429 - __main__ [ERROR]: Failed to index event 9 to Elasticsearch: NodeConfig.__init__() missing 1 required positional argument: 'scheme'
+2025-12-27 08:48:52,429 - lib.database.database [INFO]: Database connection acquired from pool
+2025-12-27 08:48:52,430 - __main__ [ERROR]: Error details: TypeError: NodeConfig.__init__() missing 1 required positional argument: 'scheme'
+2025-12-27 08:48:52,439 - lib.database.database [INFO]: Update query executed successfully: 
+                UPDATE csv_events SET produced = 1
+                WHERE id IN
+                (%s), affected rows: 1
+2025-12-27 08:48:52,440 - lib.event_producer [INFO]: Marked 1 events as processed
+2025-12-27 08:49:08,445 - __main__ [INFO]: Received shutdown signal: 2
+2025-12-27 08:49:08,445 - lib.event_producer [INFO]: Stopping event producer
+2025-12-27 08:49:08,445 - lib.event_consumer [INFO]: Stopping event consumer
+2025-12-27 08:49:08,445 - __main__ [INFO]: Application shutdown complete
+2025-12-27 08:49:10,124 - __main__ [INFO]: Received shutdown signal: 2
+2025-12-27 08:49:10,124 - lib.event_producer [INFO]: Stopping event producer
+2025-12-27 08:49:10,124 - lib.event_consumer [INFO]: Stopping event consumer
+2025-12-27 08:54:19,552 - __main__ [INFO]: ------------------------------
+2025-12-27 08:54:19,552 - __main__ [INFO]: DATABASE EVENT MONITOR APPLICATION STARTING
+2025-12-27 08:54:19,552 - __main__ [INFO]: ------------------------------
+2025-12-27 08:54:19,552 - __main__ [INFO]: Create database configuration ...
+2025-12-27 08:54:19,553 - __main__ [INFO]: Creating database connection ...
+2025-12-27 08:54:19,591 - lib.database.database [INFO]: Database connection pool created successfully
+2025-12-27 08:54:19,591 - __main__ [INFO]: Creating event queue ...
+2025-12-27 08:54:19,591 - __main__ [INFO]: Creating producer and consumer ...
+2025-12-27 08:54:19,591 - __main__ [INFO]: Starting producer and consumer threads ...
+2025-12-27 08:54:19,591 - lib.event_producer [INFO]: Starting event producer
+2025-12-27 08:54:19,591 - lib.event_consumer [INFO]: Starting event consumer
+2025-12-27 08:54:19,591 - lib.database.database [INFO]: Database connection acquired from pool
+2025-12-27 08:54:19,591 - __main__ [INFO]: Application started successfully!
+2025-12-27 08:54:19,592 - __main__ [INFO]: Monitoring for database events. Press Ctr+C to stop.
+2025-12-27 08:54:19,592 - __main__ [INFO]: ==============================
+2025-12-27 08:54:19,592 - lib.database.database [INFO]: Query executed successfully: 
+                SELECT id, csv_data_id, event_type, data, produced, created_at
+                FROM csv_events 
+                WHERE produced = 0 
+                ORDER BY created_at ASC
+                
+2025-12-27 08:54:19,593 - lib.event_producer [INFO]: Fetched 0 unprocessed events
+2025-12-27 08:54:23,161 - __main__ [INFO]: Received shutdown signal: 2
+2025-12-27 08:54:23,161 - lib.event_producer [INFO]: Stopping event producer
+2025-12-27 08:54:23,161 - lib.event_consumer [INFO]: Stopping event consumer
+2025-12-27 08:54:23,161 - __main__ [INFO]: Application shutdown complete
+2025-12-27 08:54:26,842 - __main__ [INFO]: Received shutdown signal: 2
+2025-12-27 08:54:26,843 - lib.event_producer [INFO]: Stopping event producer
+2025-12-27 08:54:26,843 - lib.event_consumer [INFO]: Stopping event consumer
